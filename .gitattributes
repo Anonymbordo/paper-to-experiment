@@ -1,0 +1,2 @@
+# Preserve frozen artifact byte hashes across Windows and Linux checkouts.
+* -text

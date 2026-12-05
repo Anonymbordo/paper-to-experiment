@@ -1,0 +1,12 @@
+{
+  "method_identity": true,
+  "objective_value_and_gradient_equivalence": true,
+  "augmentation_shape": [
+    8,
+    3,
+    32,
+    32
+  ],
+  "matched_augmentation": true,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-to-experiment"
+version = "0.1.0"
+description = "Evidence-grounded, single-LLM research agent with real Python experiments"
+requires-python = ">=3.10"
+dependencies = ["pypdf>=5,<8", "requests>=2.31,<3"]
+
+[project.optional-dependencies]
+demo = ["numpy>=1.26,<3", "torch>=2.2,<3", "torchvision>=0.17,<1"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+paper-to-experiment = "paper_to_experiment.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["paper_to_experiment*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

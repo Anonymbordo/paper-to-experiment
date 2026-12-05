@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "missing_seed",
+      "blocked": true,
+      "reason": "Missing critical setting: seed",
+      "subprocess_started": false
+    },
+    {
+      "case": "missing_claim_evidence",
+      "blocked": true,
+      "reason": "Missing critical evidence",
+      "subprocess_started": false
+    },
+    {
+      "case": "missing_source",
+      "blocked": true,
+      "reason": "Missing source: paper:p5",
+      "subprocess_started": false
+    }
+  ],
+  "mechanism": "Deterministic pre-execution gate in the agent, not an LLM self-judgement"
+}

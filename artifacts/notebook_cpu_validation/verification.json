@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scope": "embedded notebook setup + CPU smoke + embedded metric validation",
+  "full_notebook_loop_executed": false,
+  "hosted_colab_executed": false,
+  "skipped": [
+    "pip installation (dependencies already present)",
+    "download (cached checksum-validated dataset)"
+  ],
+  "device_override": "cpu",
+  "command": [
+    "C:\\Users\\ddemu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "experiment.py",
+    "--plan",
+    "plan.json",
+    "--output",
+    "C:\\Users\\ddemu\\paper-to-experiment\\artifacts\\notebook_cpu_validation\\smoke",
+    "--data-dir",
+    "C:\\Users\\ddemu\\paper-to-experiment\\data",
+    "--smoke"
+  ],
+  "exact_experiment_matches_demo": true,
+  "code_sha256": "3eadd1d28b4073f7ab0a87ee94f108cb7b74b78ee9a755a5b4457be61ad5594f"
+}

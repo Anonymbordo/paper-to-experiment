@@ -1,0 +1,21 @@
+{
+  "finite_loss": true,
+  "method_identity_test": true,
+  "loss_equivalence_test": true,
+  "initial_hash": {
+    "baseline": "1a0b3750bd0b5cb54472d3b5e7665b644d84d54b375b4f454af32abeec5012f8",
+    "method": "1a0b3750bd0b5cb54472d3b5e7665b644d84d54b375b4f454af32abeec5012f8"
+  },
+  "final_hash": {
+    "baseline": "4e4fc87b2557966adeff1fba750b67a4d4dc4fe69868becd03be51d7f6885562",
+    "method": "8c39a0acbcce2f1af329e5dbd1a4572bf00321399fe7425bfe37215f92997ba2"
+  },
+  "updates": {
+    "baseline": 800,
+    "method": 800
+  },
+  "batch_order_hash": {
+    "baseline": "dea2723376a5ce69bb925860b79b43db9acb09d4906c1fd6677db6b0d208891a",
+    "method": "dea2723376a5ce69bb925860b79b43db9acb09d4906c1fd6677db6b0d208891a"
+  }
+}

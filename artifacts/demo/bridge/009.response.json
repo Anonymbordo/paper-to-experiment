@@ -1,0 +1,9 @@
+{
+  "request_sha256": "f9a57f76a1e0a6303b794ab09285fd840d5a24e5bc6145905675e02b23c4d927",
+  "model_identity": "Current Codex conversation LLM; live file transport, not API",
+  "action": {
+    "action": "smoke_test",
+    "arguments": {},
+    "reason": "The plan and code are frozen and missing-information controls passed. Run the same implementation on 100 balanced training and 100 test examples for two epochs, checking data shapes, finite gradients, intervention identity, objective equivalence and paired evaluation before spending the full budget."
+  }
+}

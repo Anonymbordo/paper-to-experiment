@@ -1,0 +1,9 @@
+{
+  "request_sha256": "f61f9317d2e3712a61989c1d1209eec4a44ac2af0767cf8f9245e0ba858bf192",
+  "model_identity": "Current Codex conversation LLM; live file transport, not API",
+  "action": {
+    "action": "run_experiment",
+    "arguments": {},
+    "reason": "The tiny run passed data, objective, matched-initialization and batch-order checks. Execute the already-frozen 5000/2000, 20-epoch protocol without tuning or selecting checkpoints using test results."
+  }
+}

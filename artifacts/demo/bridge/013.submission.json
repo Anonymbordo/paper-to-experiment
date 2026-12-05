@@ -1,0 +1,11 @@
+{
+  "request_sha256": "e80ad51dcc0dbb2970e286525e139d172df3c76b3fb8cdb4acfc068ac3d8d98a",
+  "model_identity": "Current Codex conversation LLM; live file transport, not API",
+  "action": {
+    "action": "finish",
+    "arguments": {
+      "summary": "Completed one matched CIFAR-10 feasibility experiment: ERM error_rate 0.3345, mixup 0.387, method worse by 0.0525. No retuning. Report, raw predictions, paired-protocol checks, notebook and three blocked missing-information controls are recorded. Local CPU notebook smoke passed; hosted Colab and independent API inference remain unverified."
+    },
+    "reason": "The real measurement does not support the restricted hypothesis. Preserve the negative result and explicit limitations; all required execution, evidence, reporting and missing-information gates have completed."
+  }
+}

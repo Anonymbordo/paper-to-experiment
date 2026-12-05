@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\ddemu\paper-to-experiment\artifacts\demo\experiment.py", line 225, in <module>
+    run(parser.parse_args())
+  File "C:\Users\ddemu\paper-to-experiment\artifacts\demo\experiment.py", line 118, in run
+    train = CIFAR10(args.data_dir, train=True, download=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ddemu\AppData\Local\Programs\Python\Python312\Lib\site-packages\torchvision\datasets\cifar.py", line 69, in __init__
+    raise RuntimeError("Dataset not found or corrupted. You can use download=True to download it")
+RuntimeError: Dataset not found or corrupted. You can use download=True to download it

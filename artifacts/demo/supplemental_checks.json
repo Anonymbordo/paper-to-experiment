@@ -1,0 +1,35 @@
+{
+  "notebook_cpu_smoke": {
+    "status": "passed",
+    "scope": "embedded notebook setup + CPU smoke + embedded metric validation",
+    "full_notebook_loop_executed": false,
+    "hosted_colab_executed": false,
+    "skipped": [
+      "pip installation (dependencies already present)",
+      "download (cached checksum-validated dataset)"
+    ],
+    "device_override": "cpu",
+    "command": [
+      "C:\\Users\\ddemu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "experiment.py",
+      "--plan",
+      "plan.json",
+      "--output",
+      "C:\\Users\\ddemu\\paper-to-experiment\\artifacts\\notebook_cpu_validation\\smoke",
+      "--data-dir",
+      "C:\\Users\\ddemu\\paper-to-experiment\\data",
+      "--smoke"
+    ],
+    "exact_experiment_matches_demo": true,
+    "code_sha256": "3eadd1d28b4073f7ab0a87ee94f108cb7b74b78ee9a755a5b4457be61ad5594f"
+  },
+  "dataset_archive": {
+    "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+    "bytes": 170498071,
+    "md5": "c58f30108f718f92721af3b95e74349a",
+    "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+    "upstream_md5_match": true,
+    "acquisition": "torchvision.datasets.CIFAR10(download=True); official archive and individual batch checksums",
+    "infrastructure_recovery": "Restored parent-directory ACL inheritance on local downloaded data; first failed smoke retained without plan/code change."
+  }
+}

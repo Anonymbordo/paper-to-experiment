@@ -1,0 +1,333 @@
+{
+  "request_sha256": "e73c8e7e1f278523407e2574336710a5d59d3ba3a5d7aac5c895efafc5c55050",
+  "model_identity": "Current Codex conversation LLM; live file transport, not API",
+  "action": {
+    "action": "submit_plan",
+    "reason": "The PDF gives both a concrete CIFAR error-rate claim and its intervention; cached CIFAR-10 and the detected 6 GB GPU make a small matched comparison feasible. Freeze one seed and final-epoch evaluation before observing outputs. Tabular experiments are cheaper but their split and alpha are underspecified; ImageNet is outside this session's budget.",
+    "arguments": {
+      "plan": {
+        "title": "mixup versus ERM: a small, matched CIFAR-10 feasibility test",
+        "mode": "feasibility",
+        "claim": {
+          "text": "On the frozen CIFAR-10 subset and proposed small CNN protocol, input/label mixup with alpha=1 reduces final-epoch test error relative to ERM. This is a restricted feasibility hypothesis derived from the paper's CIFAR claim, not a reproduction of its reported values.",
+          "evidence": [
+            {
+              "source_id": "paper:p5",
+              "quote": "the models trained using mixup significantly outperform their analogues trained with ERM"
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "text": "CIFAR-10 classification error: mixup versus ERM",
+            "evidence": [
+              {
+                "source_id": "paper:p5",
+                "quote": "PreAct ResNet-18 5.6 4.2"
+              }
+            ],
+            "rationale": "Selected: explicit comparison, accessible data, simple intervention, matched subset experiment within budget."
+          },
+          {
+            "text": "Mixup reduces classification error on UCI tabular data",
+            "evidence": [
+              {
+                "source_id": "paper:p8",
+                "quote": "Table 4 shows that mixup improves the average test error on four out of the six considered datasets"
+              }
+            ],
+            "rationale": "Cheaper CPU fallback, but split strategy and alpha for this section are not specified here; would need an explicitly new protocol."
+          },
+          {
+            "text": "Mixup reduces ImageNet validation error",
+            "evidence": [
+              {
+                "source_id": "paper:p5",
+                "quote": "the top-1 error of the mixup variant of ResNet-50 is further reduced by 1.2%"
+              }
+            ],
+            "rationale": "Rejected for this budget: ImageNet acquisition and full training exceed storage/time."
+          }
+        ],
+        "facts": [
+          {
+            "category": "technology",
+            "origin": "paper",
+            "value": "CIFAR experiments use PyTorch.",
+            "evidence": [
+              {
+                "source_id": "paper:p5",
+                "quote": "using PyTorch2 for 200 epochs"
+              }
+            ]
+          },
+          {
+            "category": "technology",
+            "origin": "repo",
+            "value": "Official README requests Python 3.6, macOS/Linux, PyTorch and NVIDIA GPU/NCCL; train.py uses legacy Variable and loss.data[0] APIs.",
+            "evidence": [
+              {
+                "source_id": "repo:README.md",
+                "quote": "Python version 3.6"
+              },
+              {
+                "source_id": "repo:train.py",
+                "quote": "train_loss += loss.data[0]"
+              }
+            ]
+          },
+          {
+            "category": "dataset",
+            "origin": "paper",
+            "value": "CIFAR-10 and CIFAR-100, training set for fitting and test set for evaluation.",
+            "evidence": [
+              {
+                "source_id": "paper:p5",
+                "quote": "CIFAR-10 and CIFAR-100 datasets"
+              },
+              {
+                "source_id": "paper:p5",
+                "quote": "and evaluated on the test set"
+              }
+            ]
+          },
+          {
+            "category": "model",
+            "origin": "paper",
+            "value": "PreAct ResNet-18, WideResNet-28-10 and DenseNet-BC-190; no dropout.",
+            "evidence": [
+              {
+                "source_id": "paper:p5",
+                "quote": "PreAct ResNet-18"
+              },
+              {
+                "source_id": "paper:p5",
+                "quote": "We do not use dropout in these experiments."
+              }
+            ]
+          },
+          {
+            "category": "model",
+            "origin": "repo",
+            "value": "train.py defaults to ResNet18 (do not silently equate this with the paper's PreAct ResNet-18).",
+            "evidence": [
+              {
+                "source_id": "repo:train.py",
+                "quote": "default=\"ResNet18\""
+              }
+            ]
+          },
+          {
+            "category": "baseline",
+            "origin": "paper",
+            "value": "Empirical risk minimization (unmixed training inputs and labels).",
+            "evidence": [
+              {
+                "source_id": "paper:p2",
+                "quote": "Empirical Risk Minimization (ERM)"
+              }
+            ]
+          },
+          {
+            "category": "metric",
+            "origin": "paper",
+            "value": "CIFAR test classification error, reported as percent. Figure 3 gives PreAct ResNet-18 ERM 5.6 and mixup 4.2. Table 5 explicitly uses median test errors over the last 10 epochs.",
+            "evidence": [
+              {
+                "source_id": "paper:p5",
+                "quote": "PreAct ResNet-18 5.6 4.2"
+              },
+              {
+                "source_id": "paper:p9",
+                "quote": "Reported are the median test errors of the last 10 epochs."
+              }
+            ]
+          },
+          {
+            "category": "hardware",
+            "origin": "paper",
+            "value": "One NVIDIA Tesla P100 for CIFAR experiments.",
+            "evidence": [
+              {
+                "source_id": "paper:p5",
+                "quote": "a single Nvidia Tesla P100 GPU"
+              }
+            ]
+          },
+          {
+            "category": "method",
+            "origin": "paper",
+            "value": "Convex combinations of raw examples and one-hot labels; symmetric Beta(alpha,alpha), CIFAR alpha=1. Uniform random within-batch pairing is described.",
+            "evidence": [
+              {
+                "source_id": "paper:p3",
+                "quote": "lam = numpy.random.beta(alpha, alpha)"
+              },
+              {
+                "source_id": "paper:p5",
+                "quote": "uniformly distributed between zero and one"
+              },
+              {
+                "source_id": "paper:p3",
+                "quote": "a single data loader to obtain one minibatch"
+              }
+            ]
+          },
+          {
+            "category": "method",
+            "origin": "repo",
+            "value": "Loss is lambda*CE(pred,y_a)+(1-lambda)*CE(pred,y_b); alpha default 1, SGD momentum .9 and weight decay 1e-4.",
+            "evidence": [
+              {
+                "source_id": "repo:train.py",
+                "quote": "return lam * criterion(pred, y_a) + (1 - lam) * criterion(pred, y_b)"
+              },
+              {
+                "source_id": "repo:train.py",
+                "quote": "optimizer = optim.SGD(net.parameters(), lr=args.lr, momentum=0.9"
+              }
+            ]
+          },
+          {
+            "category": "model",
+            "origin": "proposal",
+            "value": "Small CNN: Conv3x3 3->32, BN/ReLU/MaxPool; Conv 32->64, BN/ReLU/MaxPool; Conv64->128, BN/ReLU/AdaptiveAvgPool(4); Linear2048->128->10; no dropout.",
+            "reason": "Fits CPU or 6 GB GPU; deliberately not the paper's architecture."
+          },
+          {
+            "category": "dataset",
+            "origin": "proposal",
+            "value": "Balanced 5000 training and 2000 test samples from the official separate partitions, seed 42, frozen IDs; full data cached via torchvision checksum checks.",
+            "reason": "Session time budget; 500 and 200 examples per class; no split selection using outcomes."
+          },
+          {
+            "category": "hardware",
+            "origin": "proposal",
+            "value": "Detected RTX 4050 Laptop GPU, 6 GB; four CPU threads. CPU path supported.",
+            "reason": "Use detected local hardware to finish the matched test within 600 seconds."
+          },
+          {
+            "category": "method",
+            "origin": "proposal",
+            "value": "20 epochs, SGD lr .05/momentum .9/decay .0001; lr *= .1 after epochs 10 and 15; batch 128, alpha1; final epoch only. Same batch ordering, crop/flip draws and initialization in both arms.",
+            "reason": "Reduce time while retaining an identical training budget and one isolated intervention."
+          },
+          {
+            "category": "metric",
+            "origin": "proposal",
+            "value": "One primary metric: final-epoch error_rate as fraction, independently computed from saved predictions. No hyperparameter search and no best-test checkpoint selection.",
+            "reason": "Avoid test leakage and clearly distinguish this aggregation from paper ablations."
+          }
+        ],
+        "method": "mixup alpha=1",
+        "baseline": "ERM alpha=0",
+        "metric": "error_rate",
+        "split": {
+          "strategy": "Seeded balanced subsampling without replacement from the official CIFAR-10 train and test partitions; 500 train and 200 test examples per class. Never fit on test.",
+          "train_size": 5000,
+          "test_size": 2000
+        },
+        "seed": 42,
+        "budget_seconds": 600,
+        "config": {
+          "dataset": "CIFAR-10",
+          "dataset_url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+          "dataset_archive_md5": "c58f30108f718f92721af3b95e74349a",
+          "device": "cuda",
+          "threads": 4,
+          "epochs": 20,
+          "batch_size": 128,
+          "alpha": 1.0,
+          "lr": 0.05,
+          "momentum": 0.9,
+          "weight_decay": 0.0001,
+          "milestones": [
+            10,
+            15
+          ],
+          "gamma": 0.1,
+          "channels": [
+            32,
+            64,
+            128
+          ],
+          "hidden_units": 128,
+          "normalization_mean": [
+            0.4914,
+            0.4822,
+            0.4465
+          ],
+          "normalization_std": [
+            0.2023,
+            0.1994,
+            0.201
+          ],
+          "crop_padding": 4,
+          "horizontal_flip_probability": 0.5,
+          "checkpoint_selection": "final epoch only",
+          "smoke_train_size": 100,
+          "smoke_test_size": 100,
+          "smoke_epochs": 2,
+          "colab_data_setup": "from torchvision.datasets import CIFAR10\nCIFAR10('data', train=True, download=True)\nCIFAR10('data', train=False, download=True)"
+        },
+        "deviations": [
+          "Feasibility test rather than reproduction: use 5000/50000 training examples and 2000/10000 test examples.",
+          "Replace PreAct ResNet-18/WideResNet/DenseNet with a proposed small CNN, identical across both arms.",
+          "20 rather than 200 epochs; initial lr .05 rather than .1, drops at 10/15 rather than 100/150. Retain batch128, momentum.9, decay1e-4 and alpha1.",
+          "One seed (42), no repeated-seed inference. No hyperparameter tuning or validation-based model selection.",
+          "Final-epoch evaluation only; not the last-ten-epoch median specified in Table 5. Figure 3 checkpoint aggregation is not explicitly resolved here.",
+          "Local Windows, current installed PyTorch and RTX4050 instead of historical Python3.6/Linux and TeslaP100. Official code is inspected, not executed or copied wholesale."
+        ],
+        "unknowns": [
+          {
+            "description": "Exact original Figure 3 checkpoint aggregation and seeds are not fully resolved.",
+            "critical": false,
+            "resolution": "No exact reproduction claim; freeze final epoch and seed42 for this feasibility test."
+          },
+          {
+            "description": "Full paper performance, other architectures, multiple-seed uncertainty and generality to other papers are unverified.",
+            "critical": false,
+            "resolution": "Report only this single measured comparison."
+          },
+          {
+            "description": "Official code's default architecture differs from the paper's named PreAct model.",
+            "critical": false,
+            "resolution": "Keep both statements separate; use an explicitly proposed small CNN."
+          }
+        ],
+        "expected_outputs": [
+          "predictions.csv",
+          "split.json",
+          "checks.json",
+          "training.jsonl",
+          "baseline.pt",
+          "method.pt",
+          "metrics.json",
+          "execution.json",
+          "REPORT.md",
+          "reproduce.ipynb"
+        ],
+        "paper_results": [
+          {
+            "description": "PDF page5 Figure3: CIFAR-10 PreAct ResNet-18 test error ERM5.6%, mixup4.2%; these are paper-reported values and are not targets or measured outputs of this run.",
+            "evidence": [
+              {
+                "source_id": "paper:p5",
+                "quote": "PreAct ResNet-18 5.6 4.2"
+              }
+            ]
+          },
+          {
+            "description": "PDF page9 Table5: the ablation protocol reports median test error of the last10 epochs, unlike this final-epoch test.",
+            "evidence": [
+              {
+                "source_id": "paper:p9",
+                "quote": "Reported are the median test errors of the last 10 epochs."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

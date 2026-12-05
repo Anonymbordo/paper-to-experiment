@@ -1,0 +1,19 @@
+{
+  "request_sha256": "3b99f598ecee4414cec6e4be2559dacd33226ce86c0fe1d9db29d5ae2152fd67",
+  "model_identity": "Current Codex conversation LLM; live file transport, not API",
+  "action": {
+    "action": "read_sources",
+    "arguments": {
+      "ids": [
+        "paper:p2",
+        "paper:p3",
+        "paper:p5",
+        "paper:p8",
+        "paper:p9",
+        "repo:README.md",
+        "repo:train.py"
+      ]
+    },
+    "reason": "Inspect the mathematical intervention, measured CIFAR comparison, cheaper tabular alternative, aggregation protocol and official code requirements before choosing one claim."
+  }
+}

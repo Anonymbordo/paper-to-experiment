@@ -1,0 +1,9 @@
+{
+  "request_sha256": "011c19c0dc16f8f5d437d218e4795fc77d579a00e143af83cf32b0c0db69a27e",
+  "model_identity": "Current Codex conversation LLM; live file transport, not API",
+  "action": {
+    "action": "negative_control",
+    "arguments": {},
+    "reason": "Before training, verify the actual executor refuses a plan with missing seed, missing claim evidence, or a removed cited source. These are mechanical gates of the LLM-controlled agent, not a claim of LLM-only detection."
+  }
+}

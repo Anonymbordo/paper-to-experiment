@@ -1,0 +1,9 @@
+{
+  "request_sha256": "3f9d5f8f7e6485cd24140ddbc1e322e9318eebee37f340a382794de20ac1c9e9",
+  "model_identity": "Current Codex conversation LLM; live file transport, not API",
+  "action": {
+    "action": "report",
+    "arguments": {},
+    "reason": "Build the report only from independently recomputed prediction metrics and frozen source/code/plan hashes. Separate paper results from our single-seed feasibility measurement; explicitly disclose all protocol changes and that hosted Colab and independent API inference were not live-tested."
+  }
+}

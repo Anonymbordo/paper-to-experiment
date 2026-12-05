@@ -1,0 +1,41 @@
+{
+  "command": [
+    "C:\\Users\\ddemu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "C:\\Users\\ddemu\\paper-to-experiment\\artifacts\\demo\\experiment.py",
+    "--plan",
+    "C:\\Users\\ddemu\\paper-to-experiment\\artifacts\\demo\\plan.json",
+    "--output",
+    "C:\\Users\\ddemu\\paper-to-experiment\\artifacts\\demo\\smoke",
+    "--data-dir",
+    "C:\\Users\\ddemu\\paper-to-experiment\\data",
+    "--smoke"
+  ],
+  "started_at": "2026-12-05T13:26:31.827018+00:00",
+  "finished_at": "2026-12-05T13:26:37.835812+00:00",
+  "elapsed_seconds": 6.0,
+  "returncode": 1,
+  "error": null,
+  "bindings": {
+    "plan_sha256": "e30b7e7c13b7ddcf0da128da70e8f72965a9f621f189660096cebe70ee1eb9b9",
+    "code_sha256": "30dd95cf2b4eb4be91e5d73511d0a518cd9f688d96ddeea74644d3faddd37dd9",
+    "sources_sha256": "e01a928283c03eb9fee68f95c12e4483634c6284454567b0301682be519cdbbc"
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 20,
+    "disk_free_bytes": 20469698560,
+    "versions": {
+      "numpy": "2.5.4",
+      "torch": "2.6.0+cu124",
+      "torchvision": "0.21.0+cu124",
+      "pypdf": "7.2.0",
+      "requests": "2.34.2"
+    },
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_memory_bytes": 6438780928
+  },
+  "validated_on": "Windows-11-10.0.26300-SP0",
+  "timeout_seconds": 180
+}

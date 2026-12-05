@@ -1,0 +1,14 @@
+{
+  "metric": "error_rate",
+  "baseline": 0.3345,
+  "method": 0.387,
+  "difference_method_minus_baseline": 0.05249999999999999,
+  "method_better": false,
+  "n_test": 2000,
+  "n_train": 5000,
+  "seed": 42,
+  "predictions_sha256": "5696e150ecf2935a94af1cf2a6120715cdf110070b5629db567c70929527c27a",
+  "split_sha256": "182574a7164aeee1fce7d0026d678993a434ca870d3dbcffc23c58b12a5ac390",
+  "checks_sha256": "8556bec4307d0917cd8d21b95c0331f39e579b41fc61cbe363e5e37bde4e5164",
+  "scope": "single-seed feasibility observation"
+}

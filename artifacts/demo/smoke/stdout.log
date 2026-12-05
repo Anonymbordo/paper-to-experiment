@@ -1,0 +1,6 @@
+{"arm": "baseline", "epoch": 1, "train_loss": 2.3098061084747314, "learning_rate": 0.05, "updates": 1}
+{"arm": "baseline", "epoch": 2, "train_loss": 2.293389320373535, "learning_rate": 0.05, "updates": 2}
+{"arm": "baseline", "elapsed_seconds": 0.875, "updates": 2}
+{"arm": "method", "epoch": 1, "train_loss": 2.303567409515381, "learning_rate": 0.05, "updates": 1}
+{"arm": "method", "epoch": 2, "train_loss": 2.3015427589416504, "learning_rate": 0.05, "updates": 2}
+{"arm": "method", "elapsed_seconds": 0.07799999999406282, "updates": 2}
